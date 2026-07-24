@@ -631,5 +631,5 @@ Distributed under the **MIT License**. See `LICENSE` for details.
 
 ## Acknowledgements
 
-- **NeuralZenathon 2026** — Department of Neural Networks, in collaboration with the **Aurix Tech Club**
+- *Rush Hour 2026**
 - Built around FastAPI, Next.js, TimescaleDB, Redis, and Twilio
