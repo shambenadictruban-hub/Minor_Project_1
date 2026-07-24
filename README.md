@@ -1,6 +1,7 @@
+
 <div align="center">
 
-# 🫀 EaglesEye-AI
+# EaglesEye-AI
 
 ### AI-Powered Critical Patient Monitoring & Response Intelligence System
 
@@ -34,35 +35,35 @@ Department of Neural Networks · in collaboration with Aurix Tech Club
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
 - [Overview](#-overview)
-- [Core Capabilities](#-core-capabilities)
+- [Key Features](#-key-features)
 - [System Architecture](#-system-architecture)
 - [AI Pipeline](#-ai-pipeline)
 - [Technology Stack](#-technology-stack)
 - [Screens](#-screens)
 - [Repository Structure](#-repository-structure)
-- [Installation](#-installation)
-- [Environment Variables](#-environment-variables)
+- [Quick Start](#-quick-start)
 - [Usage](#-usage)
 - [API Overview](#-api-overview)
 - [Database Overview](#-database-overview)
 - [AI Components](#-ai-components)
-- [Real-Time Architecture](#-real-time-architecture)
+- [Performance & Real-Time Architecture](#-performance--real-time-architecture)
 - [Security](#-security)
 - [Testing](#-testing)
 - [Roadmap](#-roadmap)
 - [Engineering Challenges](#-engineering-challenges)
+- [Future Enhancements](#-future-enhancements)
 - [Contributing](#-contributing)
 - [License](#-license)
 - [Acknowledgements](#-acknowledgements)
 
 ---
 
-## 🩺 Overview
+## Overview
 
-Hospital wards and ICUs generate a continuous stream of vital-sign data, but clinicians are still expected to notice deterioration by scanning charts and reacting to single-vital alarms — a process that is slow, noisy, and prone to **alarm fatigue**. A patient's heart rate, blood pressure, and SpO₂ can all begin drifting in the same direction for several minutes before anyone connects the dots.
+Hospital wards and ICUs generate a continuous stream of vital-sign data, but clinicians are still expected to catch deterioration by scanning charts and reacting to single-vital alarms — a process that's slow, noisy, and prone to **alarm fatigue**. A patient's heart rate, blood pressure, and SpO₂ can all drift in the same dangerous direction for several minutes before anyone connects the dots.
 
 **EaglesEye-AI** is an AI-powered hospital command center that continuously monitors ICU/general-ward patients, predicts deterioration before it becomes critical, prioritizes clinical attention, correlates and de-duplicates alerts, explains every AI decision in plain language, and generates actionable, data-grounded clinical recommendations — all in real time.
 
@@ -72,13 +73,13 @@ Without an intelligence layer, a patient's decline still has to pass through eve
 
 ```mermaid
 flowchart TB
-    A["💔 Patient Condition Worsens"] --> B["📟 Multiple Monitor Alerts"]
-    B --> C["🧑‍⚕️ Busy Medical Staff"]
-    C --> D["📋 Manual Prioritization"]
-    D --> E["⏱️ Delayed Response"]
-    E --> F["⚠️ Higher Clinical Risk"]
+    A["Patient Condition Worsens"] --> B["Multiple Monitor Alerts"]
+    B --> C["Busy Medical Staff"]
+    C --> D["Manual Prioritization"]
+    D --> E["Delayed Response"]
+    E --> F["Higher Clinical Risk"]
 
-    G["🚩 Challenges<br/>• Alert Fatigue<br/>• Delayed Decisions<br/>• Manual Coordination"]
+    G["Challenges<br/>• Alert Fatigue<br/>• Delayed Decisions<br/>• Manual Coordination"]
 
     D -.-> G
 
@@ -91,28 +92,27 @@ flowchart TB
     style G fill:#fef2f2,stroke:#ef4444,color:#7f1d1d
 ```
 
-EaglesEye-AI replaces steps B–E with the automated [AI Pipeline](#-ai-pipeline) below — turning a chain of manual hand-offs into a sub-10-second, explainable, correlated escalation.
+EaglesEye-AI replaces steps **B–E** with the automated [AI Pipeline](#-ai-pipeline) below — turning a chain of manual hand-offs into a sub-10-second, explainable, correlated escalation.
 
 ### Platform Pillars
 
 | Pillar | Description |
 |---|---|
-| 👁️ **Perception** | Continuous multi-parameter vital ingestion (HR, BP, SpO₂, Temp, RR) via a simulated sensor feed or WebSocket device stream |
-| 🧠 **Intelligence** | A hybrid risk-scoring engine (weighted clinical rules + gradient-boosted classifier) producing risk %, confidence %, and severity per patient on every vital tick |
-| 💡 **Explainability** | Every risk score and alert ships with a ranked list of contributing factors and a plain-language reasoning trace — never a black box |
-| 🔗 **Correlation** | An alert-correlation layer that merges related abnormalities (e.g. ↑HR + ↓BP + ↓SpO₂) into a single named clinical concern (e.g. *"Possible Septic Shock"*) instead of three separate pings |
-| 📟 **Response** | Twilio-powered voice call + SMS escalation to the assigned clinician, with a full auditable alert lifecycle (`Generated → Acknowledged → Viewed → Resolved/Escalated`) |
+| **Perception** | Continuous multi-parameter vital ingestion (HR, BP, SpO₂, Temp, RR) via a simulated sensor feed or WebSocket device stream |
+| **Intelligence** | A hybrid risk-scoring engine (weighted clinical rules + gradient-boosted classifier) producing risk %, confidence %, and severity per patient on every vital tick |
+| **Explainability** | Every risk score and alert ships with a ranked list of contributing factors and a plain-language reasoning trace — never a black box |
+| **Correlation** | An alert-correlation layer that merges related abnormalities (e.g. ↑HR + ↓BP + ↓SpO₂) into a single named clinical concern (e.g. *"Possible Septic Shock"*) instead of three separate pings |
+| **Response** | Twilio-powered voice call + SMS escalation to the assigned clinician, with a full auditable alert lifecycle (`Generated → Acknowledged → Viewed → Resolved/Escalated`) |
 
-### Who it's for
+### Who It's For
 
 - **Charge nurses** who need to know, at a glance, who needs attention right now.
 - **Physicians on rounds** who need a one-paragraph AI triage summary instead of five charts.
 - **Ward managers** who need occupancy, response-time, and risk-distribution analytics.
 - **On-call engineers** who need proof the platform monitors its own operational health.
 
-### Non-Negotiable System Constraints
-
 > [!IMPORTANT]
+> **Non-negotiable system constraints:**
 > - All AI outputs (risk score, summary, recommendation) are derived **only** from stored patient data — no fabricated clinical facts.
 > - Every feature degrades gracefully if the AI/LLM service is unavailable, falling back to rule-based scoring and template summaries with an explicit **"AI Degraded"** banner.
 > - All vitals and derived scores are versioned, time-stamped, and auditable via the Patient Timeline.
@@ -120,60 +120,60 @@ EaglesEye-AI replaces steps B–E with the automated [AI Pipeline](#-ai-pipeline
 
 ---
 
-## ⚙️ Core Capabilities
+## Key Features
 
 <table>
 <tr><td width="50%" valign="top">
 
-### 📊 Real-Time Patient Monitoring
+### Real-Time Patient Monitoring
 - Live, per-patient vital card grid updated over WebSocket (target cadence 1–5s, no polling)
 - Command Center Dashboard with ward-wide KPIs, active alert count, and a highest-risk patient spotlight
 - "Signal Lost" badge on stale feeds (> 30s without an update)
 
-### 🧠 AI Risk Intelligence
+### AI Risk Intelligence
 - Hybrid **rules + gradient-boosted classifier** risk engine recomputing on every new vital reading
 - Risk %, Confidence %, and Severity (`low`/`moderate`/`high`/`critical`) per patient
 - Discrete abnormality classification: tachycardia, bradycardia, hypoxia, fever, hypotension, hypertension, and combined patterns
 - Automatic fallback to pure rule-based scoring (`model_version: "rules-fallback"`) if the ML service is down
 
-### 💡 Explainable AI
+### Explainable AI
 - Ranked contributing-factor breakdown behind every risk score
 - Plain-language reasoning trace generated strictly from structured factors — no free-text hallucination
 - Trend classification: `improving` / `stable` / `deteriorating` / `rapidly_deteriorating`
 - Predictive **time-to-critical** estimate with an actual + projected trajectory chart
 
-### 🩻 Clinical Decision Support
+### Clinical Decision Support
 - On-demand **AI Clinical Triage Assistant** generating condition, clinical concern, predicted outcome, key contributors, and recommended actions
 - LLM output constrained to a strict JSON schema — grounded only in stored `RiskAssessment` / `ExplainabilityReport` data
 - Deterministic template fallback (`degraded: true`) if the LLM is unavailable
 
 </td><td width="50%" valign="top">
 
-### 🔗 Alert Correlation
+### Alert Correlation
 - Sliding-window correlation engine merges ≥ 2 co-occurring abnormalities into one named clinical concern with a confidence score
 - Full auditable alert lifecycle: `Generated → Acknowledged → Viewed → Resolved / Escalated`
 - No duplicate `single_vital` alerts for the same abnormality within its active window
 
-### 🚨 Notification System
+### Notification System
 - Twilio Programmable Voice + SMS escalation to the assigned clinician
 - Idempotent per simulation/incident run — never double-fires
 - Filterable Notification Center (Unread / Critical / Resolved / Acknowledged) with a live unread-count badge
 - Global fuzzy search across patients, rooms, wards, and alerts (< 300ms target for 500 patients)
 
-### 📈 Analytics
+### Analytics
 - Interactive **Patient Analytics Workspace**: zoomable/pannable vital charts with AI annotations at abnormality timestamps
 - **Multi-Patient Comparison** (2–4 patients side-by-side) with a synchronized time axis
 - **Ward Analytics**: average risk, % critical, alert counts, response time, occupancy, and risk distribution
 
-### 🩹 Patient Prioritization
+### Patient Prioritization
 - Continuously ranked priority queue (Redis sorted-set, O(log n) updates) using a weighted composite of risk, trend, alert severity, and time-to-critical
 - Rank-#1 patient highlighted consistently across every screen
 
-### 🩺 System Monitoring
+### System Monitoring
 - Live **System Health Dashboard**: API, AI service, WebSocket hub, sensor feed, database, Redis, model version, and queue depth
 - Independent per-dependency probing — one failure never masks unrelated services
 
-### 🧪 Clinical Scenario Simulator
+### Clinical Scenario Simulator
 - Three demo-ready modes — **Stable**, **Gradual Decline**, **Severe Deterioration** — that drive the real ingestion → risk → correlation → prioritization → notification pipeline end-to-end without hardware
 
 </td></tr>
@@ -181,25 +181,25 @@ EaglesEye-AI replaces steps B–E with the automated [AI Pipeline](#-ai-pipeline
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 Vitals enter through the ingestion layer, are persisted to a time-series store, and trigger the Risk Engine. The Risk Engine's output fans out to three parallel consumers — Alert Correlation, Explainability & Prediction, and the Prioritization Queue — which converge on the Notification/Escalation service before reaching the clinician-facing dashboard.
 
 ```mermaid
 flowchart TB
-    A["📡 Vital Source<br/>(Simulator / IoMT)"] -- "WebSocket vitals stream" --> B["🚪 Ingestion Service<br/>(FastAPI + WebSocket)"]
-    B -- writes --> C[("🗄️ TimescaleDB — vitals<br/>PostgreSQL — entities")]
-    C -- triggers --> D["🧠 Risk Engine<br/>(rules + ML classifier)<br/>→ risk %, confidence %, severity"]
+    A["Vital Source<br/>(Simulator / IoMT)"] -- "WebSocket vitals stream" --> B["Ingestion Service<br/>(FastAPI + WebSocket)"]
+    B -- writes --> C[(" TimescaleDB — vitals<br/>PostgreSQL — entities")]
+    C -- triggers --> D["Risk Engine<br/>(rules + ML classifier)<br/>→ risk %, confidence %, severity"]
 
-    D --> E["🔗 Alert Correlation Engine<br/>(Redis)"]
-    D --> F["💡 Explainability &<br/>Prediction Service"]
-    D --> G["🩹 Prioritization Queue<br/>(Redis sorted set)"]
+    D --> E["Alert Correlation Engine<br/>(Redis)"]
+    D --> F["Explainability &<br/>Prediction Service"]
+    D --> G["Prioritization Queue<br/>(Redis sorted set)"]
 
-    E --> H["📟 Notification / Escalation<br/>Service (Twilio)"]
+    E --> H["Notification / Escalation<br/>Service (Twilio)"]
     F --> H
     G --> H
 
-    H --> I["🖥️ Next.js Dashboard (WS client)<br/>Command Center / Patient / Ward"]
+    H --> I["Next.js Dashboard (WS client)<br/>Command Center / Patient / Ward"]
 
     style A fill:#1e293b,stroke:#38bdf8,color:#fff
     style B fill:#1e293b,stroke:#38bdf8,color:#fff
@@ -214,21 +214,21 @@ flowchart TB
 
 ---
 
-## 🔁 AI Pipeline
+## AI Pipeline
 
 The end-to-end reasoning flow, from a single vital-sign reading to a phone ringing in a clinician's pocket:
 
 ```mermaid
 flowchart LR
-    V["🩺 Vitals"] --> ING["🚪 Ingestion"]
-    ING --> RISK["🧠 Risk Engine"]
-    RISK --> EXP["💡 Explainability"]
-    EXP --> PRED["📈 Prediction"]
-    PRED --> TRIAGE["🩻 Triage Assistant"]
-    TRIAGE --> CORR["🔗 Alert Correlation"]
-    CORR --> PRIO["🩹 Priority Queue"]
-    PRIO --> NOTIF["📟 Notification"]
-    NOTIF --> DASH["🖥️ Doctor Dashboard"]
+    V["Vitals"] --> ING["Ingestion"]
+    ING --> RISK["Risk Engine"]
+    RISK --> EXP["Explainability"]
+    EXP --> PRED["Prediction"]
+    PRED --> TRIAGE["Triage Assistant"]
+    TRIAGE --> CORR["Alert Correlation"]
+    CORR --> PRIO["Priority Queue"]
+    PRIO --> NOTIF["Notification"]
+    NOTIF --> DASH["Doctor Dashboard"]
 
     classDef stage fill:#0f172a,stroke:#38bdf8,color:#fff,rx:8,ry:8
     class V,ING,RISK,EXP,PRED,TRIAGE,CORR,PRIO,NOTIF,DASH stage
@@ -239,7 +239,7 @@ flowchart LR
 
 ---
 
-## 🧰 Technology Stack
+## Technology Stack
 
 ### Frontend
 | Layer | Choice |
@@ -293,7 +293,7 @@ flowchart LR
 
 ---
 
-## 🖥️ Screens
+## Screens
 
 | Route | Screen | Screenshot |
 |---|---|---|
@@ -310,7 +310,7 @@ flowchart LR
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```
 eagleseye-ai/
@@ -374,7 +374,7 @@ eagleseye-ai/
 
 ---
 
-## 🚀 Installation
+## Quick Start
 
 ### Requirements
 - Python 3.11+
@@ -385,26 +385,39 @@ eagleseye-ai/
 - Twilio account (Voice + SMS)
 - Groq or OpenAI API key
 
-### Clone
+### 1. Clone
 ```bash
 git clone https://github.com/<your-org>/eagleseye-ai.git
 cd eagleseye-ai
 ```
 
-### Configure Environment Variables
+### 2. Configure environment variables
 ```bash
 cp .env.example .env
 # then fill in DB URLs, Redis URL, LLM provider/model, and Twilio credentials
 ```
-See [Environment Variables](#-environment-variables) for the full list.
 
-### Database Setup
+EaglesEye-AI is fully `.env`-driven — LLM provider/model, Twilio credentials, and database URLs are never hardcoded.
+
+| Category | Description | Required |
+|---|---|---|
+| Database connection | PostgreSQL / TimescaleDB connection URL | |
+| Redis connection | Redis URL for pub/sub, caching, and the priority sorted-set | |
+| LLM provider | Groq or OpenAI, selected via the provider-agnostic `llm_client.py` wrapper | |
+| LLM model | Model name/version used for triage summary generation | |
+| LLM API key | Credential for the selected LLM provider | |
+| Twilio credentials | Account SID, auth token, and sender number for Voice/SMS escalation | |
+
+> [!NOTE]
+> Exact variable names should match your `.env.example` / deployment config — the PRD specifies these as configuration *categories*, not literal key names.
+
+### 3. Provision the database
 ```bash
 # Provision PostgreSQL + TimescaleDB (via Docker Compose, see below, or a managed instance)
 # Run migrations for entities (patients, alerts, users) and TimescaleDB hypertables (vitals)
 ```
 
-### Backend
+### 4. Run the backend
 ```bash
 cd app
 python -m venv .venv && source .venv/bin/activate
@@ -412,14 +425,14 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-### Frontend
+### 5. Run the frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-### Docker (all services)
+### Or, run everything with Docker
 ```bash
 docker-compose up
 ```
@@ -427,25 +440,7 @@ Backend, frontend, PostgreSQL/TimescaleDB, and Redis all start together for loca
 
 ---
 
-## 🔐 Environment Variables
-
-EaglesEye-AI is fully `.env`-driven — LLM provider/model, Twilio credentials, and database URLs are never hardcoded.
-
-| Category | Description | Required |
-|---|---|---|
-| Database connection | PostgreSQL / TimescaleDB connection URL | ✅ |
-| Redis connection | Redis URL for pub/sub, caching, and the priority sorted-set | ✅ |
-| LLM provider | Groq or OpenAI, selected via the provider-agnostic `llm_client.py` wrapper | ✅ |
-| LLM model | Model name/version used for triage summary generation | ✅ |
-| LLM API key | Credential for the selected LLM provider | ✅ |
-| Twilio credentials | Account SID, auth token, and sender number for Voice/SMS escalation | ✅ |
-
-> [!NOTE]
-> Exact variable names should match your `.env.example` / deployment config — the PRD specifies these as configuration *categories*, not literal key names.
-
----
-
-## 🧭 Usage
+## Usage
 
 The Clinical Scenario Simulator is the primary way to exercise the entire platform without physical monitoring hardware, driving the real ingestion pipeline end-to-end:
 
@@ -460,7 +455,7 @@ The Clinical Scenario Simulator is the primary way to exercise the entire platfo
 
 ---
 
-## 🔌 API Overview
+## API Overview
 
 <details>
 <summary><strong>Click to expand the full endpoint reference</strong></summary>
@@ -496,7 +491,7 @@ The Clinical Scenario Simulator is the primary way to exercise the entire platfo
 
 ---
 
-## 🗃️ Database Overview
+## Database Overview
 
 EaglesEye-AI splits storage between **PostgreSQL** (relational entities) and **TimescaleDB** (time-series vitals), with **Redis** handling hot-path caching and the priority sorted-set.
 
@@ -518,31 +513,18 @@ Shared conventions: string/UUID identifiers, ISO 8601 UTC timestamps, `0–100` 
 
 ---
 
-## 🧠 AI Components
+## AI Components
 
-### Risk Engine
-Orchestrates a **rules pass** (age-banded clinical thresholds) and an **ML pass** (gradient-boosted classifier) into a single blended risk score, confidence, and severity — recomputed within 1s of every new vital reading.
-
-### Abnormality Detection
-Classifies single-vital abnormalities (tachycardia, bradycardia, hypoxia, fever, hypotension, hypertension) and **combined patterns**, which fire only when ≥ 2 correlated vitals cross threshold simultaneously.
-
-### Explainability
-Produces a ranked, weight-sorted list of contributing factors and a reasoning sentence generated strictly from those factors — SHAP-style attribution over the classifier, or weighted-rule scoring on the fallback path.
-
-### Prediction Engine
-Extrapolates the recent risk trajectory (linear/exponential) to estimate time-to-critical; returns `null` whenever the trend is `stable` or `improving`.
-
-### Clinical Triage Assistant
-Injects only structured patient data (vitals, risk, explainability, abnormalities) into an LLM system prompt constrained to a strict JSON output schema — zero free-narrative generation, zero hallucinated clinical facts.
-
-### Alert Correlation Engine
-A Redis-backed sliding-window rules engine that maps co-occurring abnormality combinations to a single named clinical concern with a confidence score, preventing duplicate single-vital alerts for the same event.
-
-### Priority Engine
-A weighted composite of risk score, trend direction, active alert severity, and time-to-critical, written to a Redis sorted-set for O(log n) live re-ranking.
-
-### Clinical Scenario Simulator
-An async engine generating parametrized (not random) vital time-series for **Stable**, **Gradual Decline**, and **Severe Deterioration** modes — every tick flows through the real ingestion API, driving the full pipeline end-to-end.
+| Component | What It Does |
+|---|---|
+| **Risk Engine** | Orchestrates a **rules pass** (age-banded clinical thresholds) and an **ML pass** (gradient-boosted classifier) into a single blended risk score, confidence, and severity — recomputed within 1s of every new vital reading |
+| **Abnormality Detection** | Classifies single-vital abnormalities (tachycardia, bradycardia, hypoxia, fever, hypotension, hypertension) and **combined patterns**, which fire only when ≥ 2 correlated vitals cross threshold simultaneously |
+| **Explainability** | Produces a ranked, weight-sorted list of contributing factors and a reasoning sentence generated strictly from those factors — SHAP-style attribution over the classifier, or weighted-rule scoring on the fallback path |
+| **Prediction Engine** | Extrapolates the recent risk trajectory (linear/exponential) to estimate time-to-critical; returns `null` whenever the trend is `stable` or `improving` |
+| **Clinical Triage Assistant** | Injects only structured patient data (vitals, risk, explainability, abnormalities) into an LLM system prompt constrained to a strict JSON output schema — zero free-narrative generation, zero hallucinated clinical facts |
+| **Alert Correlation Engine** | A Redis-backed sliding-window rules engine that maps co-occurring abnormality combinations to a single named clinical concern with a confidence score, preventing duplicate single-vital alerts for the same event |
+| **Priority Engine** | A weighted composite of risk score, trend direction, active alert severity, and time-to-critical, written to a Redis sorted-set for O(log n) live re-ranking |
+| **Clinical Scenario Simulator** | An async engine generating parametrized (not random) vital time-series for **Stable**, **Gradual Decline**, and **Severe Deterioration** modes — every tick flows through the real ingestion API, driving the full pipeline end-to-end |
 
 ### Risk Score Formula
 ```
@@ -557,7 +539,7 @@ confidence = f(reading_count_in_window, signal_variance, model_agreement_between
 
 ---
 
-## ⚡ Real-Time Architecture
+## Performance & Real-Time Architecture
 
 - **WebSockets** — FastAPI-native `WebSocket` connections power per-patient vitals, the dashboard, alerts, and system health, each with a dedicated connection-manager hub.
 - **Redis** — pub/sub for multi-worker WebSocket fanout, hot patient-state caching, the correlation engine's sliding-window state, and the priority sorted-set.
@@ -565,9 +547,12 @@ confidence = f(reading_count_in_window, signal_variance, model_agreement_between
 - **Caching** — Redis-backed hot cache of the latest `PatientSummary` per patient keeps dashboard aggregation fast at scale.
 - **Scalability** — ward is a first-class dimension on every entity/query; the Redis-backed priority queue and TimescaleDB hypertables are designed for horizontal, multi-ward scale.
 
+> [!NOTE]
+> Latency targets: vital-to-dashboard **< 1s**, risk recompute **< 1s**, triage summary generation **< 4s**, end-to-end Twilio escalation **2–10s**.
+
 ---
 
-## 🔒 Security
+## Security
 
 - **Authentication / Authorization** — clinician actions (acknowledge, resolve, escalate) are attributed to a `by_user` on every `AlertStatusEvent`, forming a full auditable lifecycle log.
 - **Input Validation** — vital readings are schema- and physiological-range checked on ingestion; out-of-range values are flagged, never silently clamped or hidden.
@@ -580,7 +565,7 @@ confidence = f(reading_count_in_window, signal_variance, model_agreement_between
 
 ---
 
-## 🧪 Testing
+## Testing
 
 | Layer | Focus |
 |---|---|
@@ -590,11 +575,12 @@ confidence = f(reading_count_in_window, signal_variance, model_agreement_between
 | **WebSocket Tests** | Per-patient, dashboard, alert, and health hub broadcast correctness and latency |
 | **AI Validation** | Confirming triage/explainability output stays grounded in structured data (no hallucinated fields), and that AI-degraded fallback paths trigger correctly |
 
-Acceptance criteria throughout the PRD are explicitly tagged `TESTABLE` (automatable) or `DEMO` (visual/manual verification), giving a direct mapping from spec to test suite.
+> [!TIP]
+> Acceptance criteria throughout the PRD are explicitly tagged `TESTABLE` (automatable) or `DEMO` (visual/manual verification), giving a direct mapping from spec to test suite.
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 Adapted from the PRD's phased execution plan for a two-team parallel build.
 
@@ -616,17 +602,19 @@ Adapted from the PRD's phased execution plan for a two-team parallel build.
 
 ---
 
-## 🧩 Engineering Challenges
+## Engineering Challenges
 
-- **Alarm fatigue vs. sensitivity** — solved via a mandatory alert-correlation layer that requires ≥ 2 co-occurring abnormalities within a 5-minute window before merging into a single named `correlated` alert, so single-vital noise never triggers a Twilio escalation directly.
-- **Explainability without hallucination** — every reasoning sentence, clinical concern, and recommended action is built strictly from structured `RiskAssessment` / `ExplainabilityReport` fields, with the LLM constrained to a JSON schema instead of free narrative generation.
-- **Graceful AI degradation** — every AI-dependent feature (risk scoring, triage) has a deterministic, non-LLM fallback path so patient monitoring never stops if the AI/LLM service goes down.
-- **Real-time consistency at scale** — a Redis-backed priority sorted-set and TimescaleDB hypertables keep sub-second risk recompute and O(log n) priority updates feasible as patient/ward count grows.
-- **Auditable state, not just live state** — every alert status transition is appended (never overwritten) to `status_history`, and every clinical event is logged to the per-patient Timeline.
+| Challenge | Solution |
+|---|---|
+| **Alarm fatigue vs. sensitivity** | A mandatory alert-correlation layer requires ≥ 2 co-occurring abnormalities within a 5-minute window before merging into a single named `correlated` alert, so single-vital noise never triggers a Twilio escalation directly. |
+| **Explainability without hallucination** | Every reasoning sentence, clinical concern, and recommended action is built strictly from structured `RiskAssessment` / `ExplainabilityReport` fields, with the LLM constrained to a JSON schema instead of free narrative generation. |
+| **Graceful AI degradation** | Every AI-dependent feature (risk scoring, triage) has a deterministic, non-LLM fallback path so patient monitoring never stops if the AI/LLM service goes down. |
+| **Real-time consistency at scale** | A Redis-backed priority sorted-set and TimescaleDB hypertables keep sub-second risk recompute and O(log n) priority updates feasible as patient/ward count grows. |
+| **Auditable state, not just live state** | Every alert status transition is appended (never overwritten) to `status_history`, and every clinical event is logged to the per-patient Timeline. |
 
 ---
 
-## 🔮 Future Enhancements
+## Future Enhancements
 
 - Horizontal scaling of ingestion, risk, and notification services beyond a single ward.
 - Expansion of the deterioration classifier and clinical threshold rules as more labeled data becomes available.
@@ -634,7 +622,7 @@ Adapted from the PRD's phased execution plan for a two-team parallel build.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome. Please:
 
@@ -645,13 +633,13 @@ Contributions are welcome. Please:
 
 ---
 
-## 📄 License
+## License
 
 Distributed under the **MIT License**. See `LICENSE` for details.
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - **NeuralZenathon 2026** — Department of Neural Networks, in collaboration with the **Aurix Tech Club**
 - Built around FastAPI, Next.js, TimescaleDB, Redis, and Twilio
