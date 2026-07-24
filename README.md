@@ -17,21 +17,11 @@
 [![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)]()
 [![Twilio](https://img.shields.io/badge/Twilio-Voice%20%2F%20SMS-F22F46?logo=twilio&logoColor=white)]()
 
-Built for **NeuralZenathon 2026** — National Level AI Innovation Hackathon
-Department of Neural Networks · in collaboration with Aurix Tech Club
+Built for **Rush Hour 2026** — National Level AI Innovation Hackathon
 
 </div>
 
 <br>
-
-<div align="center">
-
-| Dashboard | Architecture | Live Demo |
-|:---:|:---:|:---:|
-| `docs/screenshots/dashboard.png` | `docs/screenshots/architecture.png` | `docs/demo/eagleseye-demo.gif` |
-| *placeholder — add screenshot* | *placeholder — add diagram export* | *placeholder — add demo GIF* |
-
-</div>
 
 ---
 
